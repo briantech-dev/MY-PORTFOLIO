@@ -1,3 +1,5 @@
+const WHATSAPP_NUMBER = "254110890377"
+
 // Set current copyright year automatically
 document.getElementById("year").textContent = new Date().getFullYear();
 
@@ -30,7 +32,7 @@ contactForm.addEventListener("submit", function (e) {
   const subject = encodeURIComponent(Portfolio Inquiry from ${name});
   const body = encodeURIComponent(Name: ${name}\nEmail: ${email}\n\nMessage:\n${message});
 
-  window.location.href = mailto:ngetichbrian789@://gmail.com{subject}&body=${body};
+  window.location.href = mailto:briantech.hubs@://gmail.com{subject}&body=${body};
   formStatus.textContent = "Opening your email app to send the message...";
   contactForm.reset();
 });
