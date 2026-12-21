@@ -1,33 +1,164 @@
 :root {
-  --bg-main: #0f172a;
-  --bg-alt: #1e293b;
-  --card-bg: #1e293b;
+  --bg-main: #0b1120;
   --text-main: #f8fafc;
-  --text-muted: #94a3b8;
-  --accent: #38bdf8;
-  --accent-hover: #0284c7;
-  --border: #334155;
+  --text-muted: #cbd5e1;
+  --gold: #f59e0b;
+  --gold-bright: #fbbf24;
+  --gold-soft: #fde68a;
+  --accent: #fbbf24;
+  --accent-hover: #f59e0b;
+  --border: rgba(251, 191, 36, 0.28);
+  --white: #ffffff;
+  --black: #000000;
+  --green: #22c55e;
 }
 
 * {
+  box-sizing: border-box;
   margin: 0;
   padding: 0;
-  box-sizing: border-box;
-  scroll-behavior: smooth;
-}
-
-body {
-  font-family: system-ui, -apple-system, sans-serif;
-  background-color: var(--bg-main);
-  color: var(--text-main);
-  line-height: 1.6;
 }
 
 .container {
   width: 90%;
-  max-width: 1100px;
+  max-width: 1120px;
   margin: 0 auto;
 }
+
+body {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.65;
+  background-color: var(--bg-main);
+  background-image:
+    radial-gradient(ellipse 75% 52% at 18% 10%, rgba(245, 158, 11, 0.36), transparent 60%),
+    radial-gradient(ellipse 68% 50% at 84% 48%, rgba(251, 191, 36, 0.28), transparent 62%),
+    radial-gradient(ellipse 72% 48% at 50% 94%, rgba(217, 119, 6, 0.26), transparent 60%);
+  background-repeat: no-repeat;
+  color: var(--text-main);
+}
+
+/* Plain open bands with no boxed fills */
+.bg-alt {
+  background: transparent;
+  border: none;
+}
+
+/* Centered About & FAQ blocks */
+.about-box {
+  max-width: 760px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+/* Gold headings & subtle text glow */
+h1,
+h2,
+h3,
+.section-title,
+.hero h1 span,
+.logo span {
+  color: var(--gold-bright);
+  text-shadow: 0 0 22px rgba(251, 191, 36, 0.28);
+}
+
+.price-tag,
+.card-badge,
+.tagline {
+  color: var(--gold-soft);
+}
+
+.profile-photo {
+  border-color: var(--gold-bright);
+  box-shadow: 0 0 32px rgba(251, 191, 36, 0.35);
+}
+
+/* Plain open layout: remove all card/item boxes */
+.card,
+.package-card,
+.featured-package,
+.creative-item,
+.faq-item,
+.faq-item[open],
+.testimonial,
+.contact-info {
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border-radius: 0;
+  padding: 0.75rem 0;
+}
+
+.faq-list {
+  display: grid;
+  gap: 1.1rem;
+  text-align: left;
+}
+
+.faq-item summary {
+  cursor: pointer;
+  font-weight: 700;
+  color: var(--gold-soft);
+}
+
+.testimonial {
+  margin: 0 auto 2rem;
+  padding: 0.5rem 0;
+  font-style: italic;
+  text-align: center;
+}
+
+.testimonial cite {
+  color: var(--gold-bright);
+}
+
+/* Matching gold buttons */
+.btn.primary-btn,
+.primary-btn {
+  background: linear-gradient(135deg, #fbbf24 0%, #d97706 100%);
+  color: #0b1120;
+  font-weight: 800;
+  border: none;
+  box-shadow: 0 6px 24px rgba(245, 158, 11, 0.38);
+  text-decoration: none;
+}
+
+.btn.primary-btn:hover,
+.primary-btn:hover {
+  background: linear-gradient(135deg, #fde68a 0%, #f59e0b 100%);
+  box-shadow: 0 8px 28px rgba(251, 191, 36, 0.5);
+}
+
+.btn.secondary-btn,
+.secondary-btn {
+  background: transparent;
+  color: var(--gold-soft);
+  border: 1.5px solid var(--gold-bright);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.btn.secondary-btn:hover,
+.secondary-btn:hover {
+  background: rgba(251, 191, 36, 0.14);
+  color: #ffffff;
+}
+
+/* Keep links inside projects and contact in matching gold */
+.card-links a,
+.contact-info a:not(.social-btn) {
+  color: var(--gold-soft);
+  text-decoration: none;
+}
+
+.card-links a:hover,
+.contact-info a:not(.social-btn):hover {
+  color: var(--gold-bright);
+}
+
+
+
 
 /* Navbar */
 .navbar {
@@ -82,6 +213,19 @@ nav a:hover {
   padding: 6rem 0;
   text-align: center;
 }
+
+.profile-photo {
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: center 20%;
+  border: 3px solid var(--accent);
+  box-shadow: 0 8px 24px rgba(56, 189, 248, 0.2);
+  margin: 0 auto 1.5rem;
+  display: block;
+}
+
 
 .tagline {
   color: var(--accent);
@@ -318,6 +462,229 @@ nav a:hover {
   color: var(--accent);
   text-decoration: none;
 }
+
+/* Social Media Platforms Section */
+.social-connect {
+  grid-column: 1 / -1;
+  margin-top: 24px;
+  padding-top: 18px;
+  border-top: 1px solid var(--border);
+  text-align: center;
+}
+
+.social-label {
+  display: block;
+  font-size: 0.9rem;
+  font-weight: 800;
+  color: var(--text-main);
+  margin-bottom: 12px;
+  text-align: center;
+}
+
+.social-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+}
+
+.social-connect a,
+.social-connect .social-btn,
+.contact-info a.social-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border-radius: 8px;
+  font-size: 0.88rem;
+  font-weight: 700;
+  text-decoration: none !important;
+  border-bottom: none;
+  color: var(--white);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+}
+
+.social-connect a:hover,
+.social-connect a:visited,
+.social-connect a:focus,
+.social-connect a:active {
+  text-decoration: none !important;
+}
+
+.social-connect .social-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25);
+  opacity: 0.95;
+}
+
+.social-btn svg {
+  flex-shrink: 0;
+}
+
+/* Platform Brand Colors */
+.social-btn.fb {
+  background: #1877f2;
+  color: #ffffff;
+}
+
+.social-btn.ig {
+  background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+  color: #ffffff;
+}
+
+.social-btn.wa {
+  background: #1ebe5d;
+  color: #ffffff;
+}
+
+.social-btn.tt {
+  background: var(--black);
+  border: 1px solid var(--green);
+  color: var(--white);
+}
+
+.social-btn.tt svg {
+  color: var(--green);
+}
+
+
+/* Project Thumbnails & Mini Case Studies */
+.project-thumb {
+  width: 100%;
+  height: 170px;
+  object-fit: cover;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  margin-bottom: 1rem;
+  display: block;
+}
+
+.case-line {
+  font-size: 0.92rem;
+  color: var(--text-muted);
+  margin-bottom: 0.45rem;
+}
+
+.case-line strong {
+  color: var(--text-main);
+}
+
+/* Service Packages */
+.package-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.25rem;
+}
+
+.featured-package {
+  border-color: var(--accent);
+  box-shadow: 0 10px 28px rgba(56, 189, 248, 0.14);
+}
+
+.price-tag {
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: var(--accent);
+  margin: 0.4rem 0 1rem;
+}
+
+.package-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 0.55rem;
+  color: var(--text-muted);
+  font-size: 0.94rem;
+}
+
+.package-list li::before {
+  content: "✓ ";
+  color: var(--accent);
+  font-weight: 700;
+}
+
+/* Creative Design & Video Strip */
+.creative-strip {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1.25rem;
+}
+
+.creative-item {
+  margin: 0;
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  overflow: hidden;
+  text-align: center;
+}
+
+.creative-item img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  display: block;
+}
+
+.creative-item figcaption {
+  padding: 0.85rem;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--text-main);
+}
+
+/* Testimonial & FAQ */
+.testimonial {
+  margin: 0 auto 2rem;
+  padding: 1.25rem 1.5rem;
+  background: var(--card-bg);
+  border-left: 4px solid var(--accent);
+  border-radius: 8px;
+  color: var(--text-main);
+  font-style: italic;
+  text-align: left;
+}
+
+.testimonial cite {
+  display: block;
+  margin-top: 0.6rem;
+  font-style: normal;
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: var(--accent);
+}
+
+.faq-list {
+  display: grid;
+  gap: 0.75rem;
+  text-align: left;
+}
+
+.faq-item {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0.95rem 1.15rem;
+}
+
+.faq-item summary {
+  cursor: pointer;
+  font-weight: 700;
+  color: var(--text-main);
+}
+
+.faq-item p {
+  margin: 0.65rem 0 0;
+  color: var(--text-muted);
+  font-size: 0.94rem;
+}
+
+
 
 /* Footer */
 footer {
