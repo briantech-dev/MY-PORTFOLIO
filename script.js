@@ -1,4 +1,5 @@
-const WHATSAPP_NUMBER = "254110890377"
+
+const WHATSAPP_NUMBER = "254110890377";
 
 // Set current copyright year automatically
 document.getElementById("year").textContent = new Date().getFullYear();
@@ -12,13 +13,13 @@ menuToggle.addEventListener("click", () => {
 });
 
 // Close mobile menu when a link is clicked
-document.querySelectorAll("#nav-menu a").forEach(link => {
+document.querySelectorAll("#nav-menu a").forEach((link) => {
   link.addEventListener("click", () => {
     navMenu.classList.remove("active");
   });
 });
 
-// Contact form handling (opens user's email client pre-filled)
+// Contact form handling (opens WhatsApp with pre-filled message)
 const contactForm = document.getElementById("contact-form");
 const formStatus = document.getElementById("form-status");
 
@@ -29,10 +30,20 @@ contactForm.addEventListener("submit", function (e) {
   const email = document.getElementById("email").value.trim();
   const message = document.getElementById("message").value.trim();
 
-  const subject = encodeURIComponent(Portfolio Inquiry from ${name});
-  const body = encodeURIComponent(Name: ${name}\nEmail: ${email}\n\nMessage:\n${message});
+  const text = encodeURIComponent(
+    `Hello Brian,\nName: ${name}\nEmail: ${email}\n\nMessage:\n${message}`
+  );
 
-  window.location.href = mailto:briantech.hubs@://gmail.com{subject}&body=${body};
-  formStatus.textContent = "Opening your email app to send the message...";
+  const whatsappUrl = `https://wa.me/254110890377?text=${text}`;
+
+  window.open(whatsappUrl, "_blank", "noopener,noreferrer");
+  formStatus.textContent = "Opening WhatsApp with your message...";
   contactForm.reset();
 });
+
+
+
+
+
+
+
